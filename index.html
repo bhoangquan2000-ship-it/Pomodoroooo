@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Trang Pô mô đô rô</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+body{
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+font-family:"Segoe UI",Arial,sans-serif;
+text-align:center;
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(0,0,0,0.7);
+width:420px;
+}
+
+#timer{
+font-size:90px;
+margin:30px 0;
+letter-spacing:4px;
+font-weight:bold;
+text-shadow:0 0 20px rgba(0,200,255,0.7);
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 15px #00c6ff;
+}
+
+#breakScreen{
+margin-top:20px;
+}
+
+img{
+margin:20px 0;
+}
+
+#counter{
+margin-top:15px;
+font-size:18px;
+color:#aee6ff;
+}
+
+#author{
+position:absolute;
+top:10px;
+left:20px;
+font-size:14px;
+color:#cfefff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="timer">25:00</h1>
+
+<div id="buttons">
+
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+<button onclick="skipTimer()">Skip</button>
+
+</div>
+
+<div id="breakScreen" style="display:none">
+
+<h2>Nghỉ 5 phút nhé!</h2>
+
+<img src="celebrate.png" width="200">
+
+<h2 id="breakTimer">5:00</h2>
+
+<button onclick="skipBreak()">Skip quãng nghỉ</button>
+
+</div>
+
+<div id="counter">
+Số lần học: <span id="count">0</span>
+</div>
+
+</div>
+
+<div id="author">Tác giả bài làm: Hoàng Quân</div>
+
+<script>
+
+let time = 1500
+let timerInterval
+let count = 0
+
+function updateTimer(){
+
+let minutes = Math.floor(time/60)
+let seconds = time % 60
+
+if(seconds < 10){
+seconds = "0"+seconds
+}
+
+document.getElementById("timer").innerText =
+minutes + ":" + seconds
+
+}
+
+function startTimer(){
+
+timerInterval = setInterval(function(){
+
+time--
+
+updateTimer()
+
+if(time <= 0){
+
+clearInterval(timerInterval)
+
+count++
+document.getElementById("count").innerText = count
+
+startBreak()
+
+}
+
+},1000)
+
+}
+
+function resetTimer(){
+
+clearInterval(timerInterval)
+
+time = 1500
+
+updateTimer()
+
+document.getElementById("breakScreen").style.display="none"
+document.getElementById("buttons").style.display="block"
+document.getElementById("timer").style.display="block"
+
+}
+
+function skipTimer(){
+
+clearInterval(timerInterval)
+startBreak()
+
+}
+
+function startBreak(){
+
+document.getElementById("buttons").style.display="none"
+document.getElementById("timer").style.display="none"
+
+document.getElementById("breakScreen").style.display="block"
+
+let breakTime = 300
+
+let breakInterval = setInterval(function(){
+
+breakTime--
+
+let minutes = Math.floor(breakTime/60)
+let seconds = breakTime % 60
+
+if(seconds < 10){
+seconds = "0" + seconds
+}
+
+document.getElementById("breakTimer").innerText =
+minutes + ":" + seconds
+
+if(breakTime <= 0){
+
+clearInterval(breakInterval)
+resetTimer()
+
+}
+
+},1000)
+
+}
+
+function skipBreak(){
+resetTimer()
+}
+
+updateTimer()
+
+</script>
+
+</body>
+</html>
